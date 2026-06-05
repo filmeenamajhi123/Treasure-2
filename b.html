@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏴‍☠️ Treasure Hunt - Group B</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e1b4b,
+#312e81,
+#4c1d95
+);
+}
+
+.star{
+position:absolute;
+color:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+.flower{
+position:absolute;
+font-size:35px;
+animation:floatFlower linear infinite;
+}
+
+@keyframes floatFlower{
+
+from{
+transform:
+translateY(110vh)
+rotate(0deg);
+}
+
+to{
+transform:
+translateY(-120vh)
+rotate(360deg);
+}
+}
+
+.container{
+width:700px;
+max-width:95%;
+padding:30px;
+border-radius:25px;
+color:white;
+text-align:center;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 25px rgba(255,255,255,.15);
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#ddd;
+margin-bottom:20px;
+}
+
+.progress{
+width:100%;
+height:22px;
+background:rgba(255,255,255,.15);
+border-radius:50px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress-bar{
+height:100%;
+width:20%;
+background:gold;
+transition:.5s;
+}
+
+.inventory{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:15px;
+margin-bottom:20px;
+text-align:left;
+}
+
+.inventory h3{
+margin-bottom:10px;
+}
+
+.inventory ul{
+list-style:none;
+}
+
+.inventory li{
+padding:5px 0;
+}
+
+.step{
+display:none;
+animation:fade .5s;
+}
+
+.step.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.challenge{
+margin:15px 0;
+font-size:18px;
+line-height:1.6;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:18px;
+margin-top:15px;
+}
+
+button{
+margin-top:15px;
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:gold;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.message{
+margin-top:15px;
+font-size:18px;
+min-height:30px;
+}
+
+.correct{
+color:#22c55e;
+}
+
+.wrong{
+color:#ef4444;
+}
+
+.final-password{
+font-size:22px;
+color:#ffd700;
+margin:20px 0;
+}
+
+.chest{
+font-size:110px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.opened{
+filter:
+drop-shadow(0 0 20px gold)
+drop-shadow(0 0 40px gold)
+drop-shadow(0 0 60px yellow);
+}
+
+.reward{
+font-size:24px;
+color:gold;
+margin-top:15px;
+}
+
+.celebrate-item{
+position:fixed;
+bottom:-50px;
+pointer-events:none;
+z-index:9999;
+animation:flyUp linear forwards;
+}
+
+@keyframes flyUp{
+
+0%{
+transform:
+translateY(0)
+rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:
+translateY(-120vh)
+rotate(720deg);
+opacity:0;
+}
+}
+
+.confetti{
+position:fixed;
+top:-20px;
+z-index:9999;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh);
+opacity:0;
+}
+}
+
+.restart-btn{
+background:#22c55e;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏴‍☠️ Treasure Hunt - Group B</h1>
+
+<p class="subtitle">
+Unlock all clues and discover the secret treasure!
+</p>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="inventory">
+
+<h3>📜 Collected Clues</h3>
+
+<ul id="clueList">
+
+<li>🔒 Hidden Clue</li>
+<li>🔒 Hidden Clue</li>
+<li>🔒 Hidden Clue</li>
+<li>🔒 Hidden Clue</li>
+
+</ul>
+
+</div>
+
+<!-- STEP 1 -->
+
+<div class="step active" id="step1">
+
+<h2>🔐 Step 1</h2>
+
+<div class="challenge">
+
+🕵️ Which JavaScript function creates a popup box?
+
+</div>
+
+<input
+type="text"
+id="password1"
+placeholder="Enter Password">
+
+<button onclick="checkStep(1)">
+Unlock
+</button>
+
+<div id="msg1" class="message"></div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="step" id="step2">
+
+<h2>🔐 Step 2</h2>
+
+<div class="challenge">
+
+🕵️ If someone says "Don't do it!",
+which Hinglish word means "don't"?
+
+</div>
+
+<input
+type="text"
+id="password2"
+placeholder="Enter Password">
+
+<button onclick="checkStep(2)">
+Unlock
+</button>
+
+<div id="msg2" class="message"></div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="step" id="step3">
+
+<h2>🔐 Step 3</h2>
+
+<div class="challenge">
+
+🕵️ What do you do when pressing a button?
+(Hinglish verb)
+
+</div>
+
+<input
+type="text"
+id="password3"
+placeholder="Enter Password">
+
+<button onclick="checkStep(3)">
+Unlock
+</button>
+
+<div id="msg3" class="message"></div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div class="step" id="step4">
+
+<h2>🔐 Step 4</h2>
+
+<div class="challenge">
+
+🕵️ Two close friends often call each other
+this informal Hinglish word.
+
+</div>
+
+<input
+type="text"
+id="password4"
+placeholder="Enter Password">
+
+<button onclick="checkStep(4)">
+Unlock
+</button>
+
+<div id="msg4" class="message"></div>
+
+</div>
+
+<!-- STEP 5 FINAL -->
+
+<div class="step" id="step5">
+
+<h2>💎 Final Treasure</h2>
+
+<div class="challenge">
+
+Combine all clue keywords in
+<b>Hinglish CamelCase</b>
+
+</div>
+
+<div class="final-password">
+
+Collected Keywords:
+
+<br><br>
+
+🧩 Alert + Mat + Dabana + Bhai
+
+</div>
+
+<input
+type="password"
+id="finalPassword"
+placeholder="Enter Final Password">
+
+<button onclick="unlockTreasure()">
+🔑 Unlock Treasure
+</button>
+
+<div id="finalMsg" class="message"></div>
+
+</div>
+
+<!-- TREASURE SCREEN -->
+
+<div class="step" id="treasureScreen">
+
+<div id="chest" class="chest">
+🎁
+</div>
+
+<h1>
+🎉 TREASURE FOUND 🎉
+</h1>
+
+<h2>
+🏆 Congratulations Team B
+</h2>
+
+<div id="rewardBox" class="reward"></div>
+
+<br>
+
+<h3>
+Secret Password Cracked:
+</h3>
+
+<h2 style="color:gold;">
+AlertMatDabanaBhai
+</h2>
+
+<br>
+
+<button
+class="restart-btn"
+onclick="location.reload()">
+
+🔄 Play Again
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const passwords = [
+"Alert",
+"Mat",
+"Dabana",
+"Bhai"
+];
+
+const clues = [];
+
+const rewards = [
+"🏆 Coding Champion Badge",
+"👑 Treasure Master",
+"💎 Secret Developer Award",
+"🚀 JavaScript Wizard",
+"⭐ HTML Hero",
+"🔥 CSS Ninja"
+];
+
+const clueList =
+document.getElementById("clueList");
+
+const progressBar =
+document.getElementById("progressBar");
+
+/* Stars */
+
+for(let i=0;i<80;i++){
+
+let star =
+document.createElement("div");
+
+star.className="star";
+
+star.innerHTML="✨";
+
+star.style.left=
+Math.random()*100+"%";
+
+star.style.top=
+Math.random()*100+"%";
+
+document.body.appendChild(star);
+
+}
+
+/* Flowers */
+
+const flowers=[
+"🌸","🌺","🌻","🌷","🌼"
+];
+
+for(let i=0;i<15;i++){
+
+let flower=
+document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML=
+flowers[
+Math.floor(
+Math.random()*flowers.length
+)
+];
+
+flower.style.left=
+Math.random()*100+"%";
+
+flower.style.animationDuration=
+(8+Math.random()*8)+"s";
+
+document.body.appendChild(flower);
+
+}
+
+/* Continue in Part 2 */
+/* Check Steps */
+
+function checkStep(step){
+
+const input =
+document
+.getElementById(
+"password"+step
+)
+.value
+.trim();
+
+const msg =
+document
+.getElementById(
+"msg"+step
+);
+
+if(
+input === passwords[step-1]
+){
+
+msg.innerHTML=
+`
+<span class="correct">
+🎉 Clue Unlocked!
+
+🔑 Keyword Found:
+<b>${input}</b>
+</span>
+`;
+
+clues.push(input);
+
+updateClues();
+
+setTimeout(()=>{
+
+document
+.getElementById(
+"step"+step
+)
+.classList
+.remove("active");
+
+document
+.getElementById(
+"step"+(step+1)
+)
+.classList
+.add("active");
+
+updateProgress();
+
+},1200);
+
+}
+else{
+
+msg.innerHTML=
+`
+<span class="wrong">
+❌ Wrong Password
+</span>
+`;
+
+}
+
+}
+
+/* Update Clues */
+
+function updateClues(){
+
+let html="";
+
+const expected = [
+"Alert",
+"Mat",
+"Dabana",
+"Bhai"
+];
+
+for(
+let i=0;
+i<expected.length;
+i++
+){
+
+if(clues[i]){
+
+html += `
+<li>
+✅ ${clues[i]}
+</li>
+`;
+
+}
+else{
+
+html += `
+<li>
+🔒 Hidden Clue
+</li>
+`;
+
+}
+
+}
+
+clueList.innerHTML=html;
+
+}
+
+/* Progress */
+
+function updateProgress(){
+
+const percent =
+20 +
+(clues.length * 20);
+
+progressBar.style.width=
+percent+"%";
+
+}
+
+/* Confetti */
+
+function confetti(){
+
+const emojis=[
+"🎊",
+"🎉",
+"⭐",
+"✨",
+"💎"
+];
+
+for(
+let i=0;
+i<120;
+i++
+){
+
+let c=
+document.createElement(
+"div"
+);
+
+c.className=
+"confetti";
+
+c.innerHTML=
+emojis[
+Math.floor(
+Math.random()*
+emojis.length
+)
+];
+
+c.style.left=
+Math.random()*100+"%";
+
+c.style.fontSize=
+(
+15+
+Math.random()*20
+)+"px";
+
+c.style.animationDuration=
+(
+2+
+Math.random()*4
+)+"s";
+
+document.body
+.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},6000);
+
+}
+
+}
+
+/* Celebration */
+
+function celebrationBurst(){
+
+const items=[
+
+"🌸",
+"🌺",
+"🌻",
+"🌷",
+"🦋",
+"💖",
+"⭐",
+"✨",
+"🎈",
+"🎊",
+"🎉",
+"💎",
+"🏆",
+"👑",
+"🚀"
+
+];
+
+for(
+let i=0;
+i<180;
+i++
+){
+
+let item=
+document.createElement(
+"div"
+);
+
+item.className=
+"celebrate-item";
+
+item.innerHTML=
+items[
+Math.floor(
+Math.random()*
+items.length
+)
+];
+
+item.style.left=
+Math.random()*100+"%";
+
+item.style.fontSize=
+(
+20+
+Math.random()*35
+)+"px";
+
+item.style.animationDuration=
+(
+3+
+Math.random()*5
+)+"s";
+
+document.body
+.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},8000);
+
+}
+
+}
+
+/* Final Unlock */
+
+function unlockTreasure(){
+
+const finalPass =
+document
+.getElementById(
+"finalPassword"
+)
+.value
+.trim();
+
+const msg =
+document
+.getElementById(
+"finalMsg"
+);
+
+if(
+finalPass ===
+"AlertMatDabanaBhai"
+){
+
+msg.innerHTML=
+`
+<span class="correct">
+🎉 Password Accepted
+</span>
+`;
+
+setTimeout(()=>{
+
+document
+.getElementById(
+"step5"
+)
+.classList
+.remove("active");
+
+document
+.getElementById(
+"treasureScreen"
+)
+.classList
+.add("active");
+
+progressBar.style.width=
+"100%";
+
+document
+.getElementById(
+"chest"
+)
+.innerHTML=
+"💎";
+
+document
+.getElementById(
+"chest"
+)
+.classList
+.add("opened");
+
+const reward =
+rewards[
+Math.floor(
+Math.random()*
+rewards.length
+)
+];
+
+document
+.getElementById(
+"rewardBox"
+)
+.innerHTML=
+reward;
+
+confetti();
+
+celebrationBurst();
+
+},1000);
+
+}
+else{
+
+msg.innerHTML=
+`
+<span class="wrong">
+❌ Wrong Final Password
+</span>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
